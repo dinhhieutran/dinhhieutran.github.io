@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html cv.html styles.css script.js .nojekyll _site/
-          cp -r assets _site/
+          cp -r assets admin _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
