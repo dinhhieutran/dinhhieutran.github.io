@@ -70,11 +70,8 @@ def merge(raw, records):
                      (len(norm(r[4])) >= 35 and norm(r[4]) in normalized)]
             status = 'accepted' if ACCEPTED.search(citation) else 'published'
             if len(known) == 1:
-                r = known[0]
-                if doi and not r[7]:
-                    r[7] = doi
-                if doi and status == 'published':
-                    r[3] = 'published'
+                # Existing rows (including deletion tombstones) are authoritative.
+                # Daily sync adds unseen papers without changing manual metadata.
                 continue
             if known or not title or not match or len(title) < 15:
                 continue
