@@ -1,0 +1,21 @@
+"""Regenerate the static publication list from publications.tsv; run from any directory."""
+from pathlib import Path
+from html import escape
+from urllib.parse import quote
+import re
+root=Path(__file__).resolve().parent
+items=[]
+for line in (root/'publications.tsv').read_text(encoding='utf-8').splitlines():
+    if not line.strip(): continue
+    year,kind,selected,status,title,authors,venue,doi=line.split('|')
+    url='https://doi.org/'+doi if doi else 'https://scholar.google.com/scholar?q='+quote(title)
+    label='DOI ›' if doi else 'Find paper ›'
+    auth=escape(authors).replace('Dinh-Hieu Tran','<strong>Dinh-Hieu Tran</strong>')
+    accepted=' <span class="pub-status">· Accepted</span>' if status=='accepted' else ''
+    items.append(f'<article class="publication" data-kind="{kind}" data-selected="{str(selected=="yes").lower()}"><div class="pub-year">{year}</div><div><h3><a href="{escape(url,quote=True)}">{escape(title)}</a></h3><p class="pub-authors">{auth}</p><p class="pub-venue">{escape(venue)}{accepted}</p></div><a class="pub-action" href="{escape(url,quote=True)}" aria-label="{escape(label+" "+title,quote=True)}">{label}</a></article>')
+p=root/'index.html'; txt=p.read_text(encoding='utf-8')
+block='<!-- PUBLICATIONS START -->\n'+'\n'.join(items)+'\n<!-- PUBLICATIONS END -->'
+if '<!-- PUBLICATIONS -->' in txt: txt=txt.replace('<!-- PUBLICATIONS -->',block)
+else: txt=re.sub(r'<!-- PUBLICATIONS START -->.*?<!-- PUBLICATIONS END -->',lambda _:block,txt,flags=re.S)
+p.write_text(txt,encoding='utf-8')
+print(f'Rendered {len(items)} publications')
