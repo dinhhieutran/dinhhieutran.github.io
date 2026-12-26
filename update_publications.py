@@ -8,6 +8,7 @@ items=[]
 for line in (root/'publications.tsv').read_text(encoding='utf-8').splitlines():
     if not line.strip(): continue
     year,kind,selected,status,title,authors,venue,doi=line.split('|')
+    if status == 'deleted': continue
     url='https://doi.org/'+doi if doi else 'https://scholar.google.com/scholar?q='+quote(title)
     label='DOI ›' if doi else 'Find paper ›'
     auth=escape(authors).replace('Dinh-Hieu Tran','<strong>Dinh-Hieu Tran</strong>')
