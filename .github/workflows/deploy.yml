@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Refresh public Google Sites publications
+        continue-on-error: true
         run: python3 sync_google_sites.py
       - name: Generate static homepage
         run: python3 update_publications.py
