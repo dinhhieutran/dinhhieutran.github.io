@@ -14,7 +14,7 @@
     function render() {
       const term = search.value.toLowerCase().trim();
       let n = 0;
-      papers.forEach(p => { const matchesType = current === 'all' || (current === 'selected' ? (term || p.dataset.selected === 'true') : p.dataset.kind === current); const matchesTerm = !term || p.textContent.toLowerCase().includes(term); p.hidden = !(matchesType && matchesTerm); if (!p.hidden) n++; });
+      papers.forEach(p => { const review = p.dataset.review === 'true'; const matchesType = current === 'all' || (current === 'under-review' ? review : !review && (current === 'selected' ? (term || p.dataset.selected === 'true') : p.dataset.kind === current)); const matchesTerm = !term || p.textContent.toLowerCase().includes(term); p.hidden = !(matchesType && matchesTerm); if (!p.hidden) n++; });
       count.textContent = n ? `Showing ${n} of ${papers.length} publications` : 'No matching publications. Try a different keyword or filter.';
     }
     filters.forEach(b => b.addEventListener('click', () => { current = b.dataset.filter; filters.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); }); render(); }));
